@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/memo_navigation"
+    app:startDestination="@id/mainScreen">
+
+    <activity
+        android:id="@+id/mainScreen"
+        android:name="com.example.memoria.presentation.main.MainScreen"
+        android:label="MainScreen" />
+    <fragment
+        android:id="@+id/createScreen"
+        android:name="com.example.memoria.presentation.creation.CreateScreen"
+        android:label="CreateScreen" />
+</navigation>
