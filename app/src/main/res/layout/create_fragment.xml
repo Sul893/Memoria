@@ -27,48 +27,51 @@
             <EditText
                 android:id="@+id/et_name"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="48dp"
                 android:layout_margin="12dp"
-                />
+                android:autofillHints="Введите название"
+                android:inputType="text" />
         </soup.neumorphism.NeumorphCardView>
 
 
         <soup.neumorphism.NeumorphButton
-            android:id="@+id/nb_type1"
+            android:id="@+id/nb_memo"
             android:layout_width="100dp"
             android:layout_height="60dp"
             android:layout_marginTop="16dp"
             android:text="Memo"
-            android:textAlignment="center"
+            android:gravity="center"
 
             app:layout_constraintTop_toBottomOf="@id/ncv_name"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/nb_type2"
+            app:layout_constraintEnd_toStartOf="@id/nb_task"
             />
 
         <soup.neumorphism.NeumorphButton
-            android:id="@+id/nb_type2"
+            android:id="@+id/nb_task"
             android:layout_width="100dp"
             android:layout_height="60dp"
             android:layout_marginTop="16dp"
 
-            android:textAlignment="center"
             android:text = "Task"
+            android:textAlignment="center"
+            android:gravity="center"
 
             app:layout_constraintTop_toBottomOf="@id/ncv_name"
-            app:layout_constraintStart_toEndOf="@id/nb_type1"
-            app:layout_constraintEnd_toStartOf="@id/nb_type3"/>
+            app:layout_constraintStart_toEndOf="@id/nb_memo"
+            app:layout_constraintEnd_toStartOf="@id/nb_schedule"/>
 
         <soup.neumorphism.NeumorphButton
-            android:id="@+id/nb_type3"
+            android:id="@+id/nb_schedule"
             android:layout_width="100dp"
             android:layout_height="60dp"
             android:layout_marginTop="16dp"
             android:text="Schedule"
             android:textAlignment="center"
+            android:gravity="center"
 
             app:layout_constraintTop_toBottomOf="@id/ncv_name"
-            app:layout_constraintStart_toEndOf="@id/nb_type2"
+            app:layout_constraintStart_toEndOf="@id/nb_task"
             app:layout_constraintEnd_toEndOf="parent"
             />
 
@@ -80,11 +83,12 @@
             android:layout_marginTop="8dp"
 
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/nb_type3"/>
+            app:layout_constraintTop_toBottomOf="@id/nb_schedule"/>
 
         <androidx.fragment.app.FragmentContainerView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:name="androidx.navigation.fragment.NavHostFragment"
 
             app:layout_constraintTop_toBottomOf="@id/divider_general"
             app:layout_constraintStart_toStartOf="parent"/>
