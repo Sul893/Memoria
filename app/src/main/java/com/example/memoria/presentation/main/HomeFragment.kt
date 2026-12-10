@@ -26,6 +26,7 @@ class HomeFragment: Fragment() {
             findNavController().navigate(Create)
         }
 
+
         return view
     }
 
