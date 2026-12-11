@@ -5,6 +5,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
 import androidx.navigation.createGraph
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.fragment
@@ -12,9 +13,11 @@ import com.example.memoria.databinding.CreateFragmentBinding
 import com.example.memoria.presentation.navigation.CreateMemo
 import com.example.memoria.presentation.navigation.CreateSchedule
 import com.example.memoria.presentation.navigation.CreateTask
+import kotlin.getValue
 
 class CreateScreen: Fragment() {
 
+    private val viewModel by viewModels<CreationViewModel>()
     private lateinit var binding: CreateFragmentBinding
 
     override fun onCreateView(
@@ -47,6 +50,9 @@ class CreateScreen: Fragment() {
             navController.navigate(CreateSchedule)
         }
 
+        binding.nbSubmit.setOnClickListener {
+            viewModel.setName(binding.etName.text.toString())
+        }
 
         return view
     }

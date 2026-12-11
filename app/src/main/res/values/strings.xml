@@ -3,4 +3,14 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="add_symbol">+</string>
+
+    <string name="set_name">Ведите название</string>
+
+    <string name="memo">memo</string>
+    <string name="task">task</string>
+    <string name="schedule">schedule</string>
+
+    <string name="submit">submit</string>
+
+
 </resources>
