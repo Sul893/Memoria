@@ -1,13 +1,18 @@
 package com.example.memoria.presentation.navigation
 
+import com.example.memoria.presentation.creation.CreationViewModel
+import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 
 @Serializable
-data object Home
+data class Home(
+    val creationVm: CreationViewModel
+)
 
 @Serializable
-data object Create
-
+data class Create(
+    val viewModel: CreationViewModel
+)
 @Serializable
 data object CreateMemo{}
 

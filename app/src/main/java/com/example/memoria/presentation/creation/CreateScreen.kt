@@ -15,9 +15,10 @@ import com.example.memoria.presentation.navigation.CreateSchedule
 import com.example.memoria.presentation.navigation.CreateTask
 import kotlin.getValue
 
-class CreateScreen: Fragment() {
+class CreateScreen(
+    val viewModel: CreationViewModel
+): Fragment() {
 
-    private val viewModel by viewModels<CreationViewModel>()
     private lateinit var binding: CreateFragmentBinding
 
     override fun onCreateView(

@@ -7,9 +7,13 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.example.memoria.databinding.HomeFragmentBinding
+import com.example.memoria.domain.Repository.MemoRepository
+import com.example.memoria.presentation.creation.CreationViewModel
 import com.example.memoria.presentation.navigation.Create
 
-class HomeFragment: Fragment() {
+class HomeFragment(
+    val creationVM: CreationViewModel
+): Fragment() {
 
     private lateinit var binding: HomeFragmentBinding
 
@@ -23,7 +27,7 @@ class HomeFragment: Fragment() {
         val view = binding.root
 
         binding.nbAdd.setOnClickListener {
-            findNavController().navigate(Create)
+            findNavController().navigate(Create(creationVM))
         }
 
 
