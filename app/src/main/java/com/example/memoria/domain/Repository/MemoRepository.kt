@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.serialization.Serializable
 
 
-@Serializable
+
 class MemoRepository {
     private val memoList = ArrayList<MemoEntity>()
 

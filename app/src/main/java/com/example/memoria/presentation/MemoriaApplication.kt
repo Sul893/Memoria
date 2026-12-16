@@ -8,10 +8,11 @@ import com.example.memoria.presentation.memos.MemoViewModel
 
 class MemoriaApplication: Application() {
 
+    lateinit var memoRepository: MemoRepository
+
     override fun onCreate() {
         super.onCreate()
-        val repository = MemoRepository()
-        val vm = CreationViewModel(repository)
-        MainScreen(vm)
+
+        memoRepository = MemoRepository()
     }
 }
