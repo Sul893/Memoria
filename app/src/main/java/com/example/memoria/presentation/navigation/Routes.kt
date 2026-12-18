@@ -5,14 +5,10 @@ import kotlinx.serialization.Contextual
 import kotlinx.serialization.Serializable
 
 @Serializable
-data class Home(
-    val creationVm: CreationViewModel
-)
+data object Home
 
 @Serializable
-data class Create(
-    val viewModel: CreationViewModel
-)
+data object Create
 @Serializable
 data object CreateMemo{}
 

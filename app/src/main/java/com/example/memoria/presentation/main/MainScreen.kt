@@ -5,8 +5,10 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.FragmentActivity
 import androidx.navigation.NavGraph
+import androidx.navigation.Navigation
 import androidx.navigation.createGraph
 import androidx.navigation.findNavController
+import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.fragment.fragment
 import com.example.memoria.R
 import com.example.memoria.databinding.MainScreenBinding
@@ -17,9 +19,7 @@ import com.example.memoria.presentation.navigation.Create
 import com.example.memoria.presentation.navigation.Home
 import kotlinx.serialization.Serializable
 
-class MainScreen(
-    val creationVm: CreationViewModel
-) : AppCompatActivity() {
+class MainScreen : AppCompatActivity() {
 
     private lateinit var binding: MainScreenBinding
 
@@ -29,10 +29,12 @@ class MainScreen(
         binding = MainScreenBinding.inflate(layoutInflater)
         val view = binding.root
 
-        val navController = findNavController(R.id.fcv_navHostFragment)
+
+        val navHostFragment = supportFragmentManager.findFragmentById(R.id.fcv_navHostFragment) as NavHostFragment
+        val navController = navHostFragment.navController
 
         navController.graph = navController.createGraph(
-            startDestination = Home(creationVm)
+            startDestination = Home
         ){
             fragment<HomeFragment, Home>()
             fragment<CreateScreen, Create>()
@@ -40,4 +42,5 @@ class MainScreen(
 
         setContentView(view)
     }
+
 }
